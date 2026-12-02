@@ -1,0 +1,26 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { background: #030102; color: #DFE3DD; -webkit-font-smoothing: antialiased; }
+::selection { background: #66B51F; color: #030102; }
+:focus-visible { outline: 2px solid #66B51F; outline-offset: 3px; }
+.outline-num { -webkit-text-stroke: 1px rgba(210,202,136,.55); color: transparent; }
+@keyframes kb { from { transform: scale(1.02) translate(0,0); } to { transform: scale(1.12) translate(-1.5%,-1%); } }
+.kb { animation: kb 14s ease-out forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes fillin { to { fill: #DFE3DD; stroke-opacity: 0; } }
+@keyframes scan { from { transform: translateX(-10%); opacity: 1; } 90% { opacity: 1; } to { transform: translateX(560px); opacity: 0; } }
+@keyframes fade { to { opacity: 1; } }
+@keyframes bar { to { transform: scaleX(1); } }
+@keyframes flow-line { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+.ld-car { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.6s .2s cubic-bezier(.6,0,.2,1) forwards; }
+.ld-word { stroke-dasharray: 900; stroke-dashoffset: 900; fill: transparent; animation: draw 1.5s .3s ease forwards, fillin .6s 1.6s forwards; }
+.ld-scan { animation: scan 1.5s .3s ease-in forwards; opacity: 0; }
+.ld-gold { opacity: 0; animation: fade .6s 1.7s forwards; }
+.ld-bar { transform: scaleX(0); transform-origin: left; animation: bar 2.1s .1s cubic-bezier(.5,0,.2,1) forwards; }
+.run-line { animation: flow-line 3.2s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .kb, .run-line, .ld-scan { animation: none; }
+  .ld-car, .ld-word, .ld-bar { animation-duration: .01s; animation-delay: 0s; }
+  .ld-gold { animation-duration: .01s; animation-delay: 0s; }
+}
